@@ -1,0 +1,77 @@
+{
+  "name": "devproc-manager",
+  "version": "1.0.0",
+  "description": "Development Process Manager for macOS",
+  "main": "main.js",
+  "author": "DevProc Manager",
+  "license": "MIT",
+  "scripts": {
+    "dev": "NODE_ENV=development electron .",
+    "dev:vite": "cd frontend && npm run dev",
+    "dev:all": "concurrently \"npm run dev:vite\" \"sleep 3 && npm run dev\"",
+    "build": "cd frontend && npm run build",
+    "build:electron": "npm run build && electron-builder --mac",
+    "build:dmg": "npm run build && electron-builder --mac --dir",
+    "postinstall": "cd frontend && npm install"
+  },
+  "build": {
+    "appId": "com.devproc.manager",
+    "productName": "DevProc Manager",
+    "copyright": "Copyright © 2025",
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["arm64", "x64"]
+        }
+      ],
+      "darkModeSupport": true,
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "frontend/dist/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "dmg": {
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "title": "DevProc Manager ${version}",
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
+    "electron-reload": "^2.0.0-alpha.1"
+  },
+  "dependencies": {}
+}
